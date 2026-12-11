@@ -1,0 +1,8 @@
+# Virtual environment and caches
+venv/
+__pycache__/
+*.pyc
+
+# Local runtime files
+data/
+*.log

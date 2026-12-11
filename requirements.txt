@@ -1,0 +1,14 @@
+faster-whisper
+sounddevice
+numpy
+pyttsx3
+ollama
+pywebview
+psutil
+pycaw
+comtypes
+screen-brightness-control
+pyautogui
+keyboard
+pyperclip
+httpx

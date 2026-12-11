@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Nova</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body data-state="idle" data-view="compact">
+  <div class="backdrop">
+    <div class="aurora a1"></div>
+    <div class="aurora a2"></div>
+    <div class="aurora a3"></div>
+    <div class="grid"></div>
+    <div class="noise"></div>
+  </div>
+
+  <header class="titlebar">
+    <div class="brand">
+      <span class="mark"><span></span></span>
+      <div class="brand-text">
+        <b>NOVA</b>
+        <small>local voice assistant</small>
+      </div>
+    </div>
+
+    <div class="pill" id="pill">
+      <i class="dot"></i>
+      <span id="stateText">Starting</span>
+      <em id="stateDetail"></em>
+    </div>
+
+    <div class="tools">
+      <button class="icon-btn" id="viewBtn" title="Switch between orb and full view">
+        <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 15v5h-5M20 9V4h-5M4 15v5h5"/></svg>
+      </button>
+      <button class="icon-btn" id="wakeBtn" title="Wake word: “Hey Nova”">
+        <svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3"/></svg>
+      </button>
+      <button class="icon-btn" id="muteBtn" title="Mute Nova's voice">
+        <svg viewBox="0 0 24 24"><path d="M4 9v6h3l5 4V5L7 9H4Z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a8 8 0 0 1 0 11"/></svg>
+      </button>
+      <button class="icon-btn" id="minBtn" title="Minimise">
+        <svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>
+      </button>
+      <button class="icon-btn close" id="closeBtn" title="Close">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="stage">
+      <div class="orb-zone" id="orbZone" role="button" tabindex="0" aria-label="Talk to Nova">
+        <div class="halo"></div>
+        <svg class="ring r1" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49"/></svg>
+        <svg class="ring r2" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49"/></svg>
+        <svg class="ring r3" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49"/></svg>
+        <div class="ticks" id="ticks"></div>
+        <div class="orb">
+          <div class="orb-sheen"></div>
+          <div class="orb-core"></div>
+          <div class="orb-label">NOVA</div>
+        </div>
+        <div class="spark s1"></div>
+        <div class="spark s2"></div>
+        <div class="spark s3"></div>
+      </div>
+
+      <div class="bars" id="bars" aria-hidden="true"></div>
+
+      <div class="reply" id="reply">Nova is ready.</div>
+
+      <div class="offer" id="offer">
+        <span id="offerText"></span>
+        <button id="offerBtn" type="button">Download</button>
+      </div>
+
+      <button class="talk" id="talkBtn">
+        <svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3"/></svg>
+        <span>Start listening</span>
+        <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>N</kbd>
+      </button>
+
+      <div class="chips" id="chips">
+        <button class="chip">What's the weather?</button>
+        <button class="chip">System status</button>
+        <button class="chip">Take a screenshot</button>
+        <button class="chip">Open YouTube</button>
+        <button class="chip">Note that buy milk</button>
+        <button class="chip">Read my notes</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <span><i class="live"></i>Conversation</span>
+        <button class="ghost" id="clearBtn">Clear</button>
+      </div>
+      <div class="chat" id="chat"></div>
+      <form class="composer" id="composer">
+        <input id="input" type="text" placeholder="Ask Nova anything, or say what to do…" autocomplete="off" spellcheck="false" />
+        <button type="submit" class="send" id="sendBtn" title="Send">
+          <svg viewBox="0 0 24 24"><path d="M4 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </form>
+      <div class="foot">
+        <span id="modelInfo">model: connecting…</span>
+        <span class="sep"></span>
+        <span id="memInfo">free ram: …</span>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
