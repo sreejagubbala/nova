@@ -4,6 +4,18 @@ A local voice assistant for Windows. Speech in with faster-whisper, answers
 from a local Ollama model, speech out with the Windows voice. Nothing leaves
 your computer except web searches and the weather.
 
+## Setup
+
+Requirements: Windows 11, Python 3.12 and [Ollama](https://ollama.com).
+
+```bash
+python -m venv venv
+venv\Scriptsctivate
+pip install -r requirements.txt
+```
+
+Install at least one Ollama model (`ollama pull qwen2.5:0.5b`).
+
 ## Run
 
 ```bash
